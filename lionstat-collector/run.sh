@@ -42,6 +42,13 @@ if (( ${#INGEST_SECRET} < 16 )); then
   fail "ingest_secret must be at least 16 characters."
 fi
 
+# s6-overlay v3 (HA base images) does not pass the container environment to the
+# CMD unless with-contenv is used, so SUPERVISOR_TOKEN can be missing from the
+# process env. Fall back to s6's container environment directory.
+if [[ -z "${SUPERVISOR_TOKEN:-}" && -r /run/s6/container_environment/SUPERVISOR_TOKEN ]]; then
+  SUPERVISOR_TOKEN="$(tr -d '\0\n' < /run/s6/container_environment/SUPERVISOR_TOKEN)"
+fi
+
 # Prefer an explicit ha_token option; otherwise use the Supervisor-provided token.
 if [[ -n "$HA_TOKEN_OPT" ]]; then
   HA_TOKEN_VALUE="$HA_TOKEN_OPT"

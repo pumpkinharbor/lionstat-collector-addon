@@ -1,5 +1,5 @@
 name: Lionstat Collector
-version: "1.0.0"
+version: "1.0.1"
 slug: lionstat_collector
 description: >-
   Polls Home Assistant every 10 seconds, buffers sensor and switch states in a
