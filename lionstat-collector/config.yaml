@@ -1,0 +1,41 @@
+name: Lionstat Collector
+version: "1.0.0"
+slug: lionstat_collector
+description: >-
+  Polls Home Assistant every 10 seconds, buffers sensor and switch states in a
+  local SQLite queue, and batch-ships them to Lionstat every 2 minutes.
+url: https://github.com/pumpkinharbor/Lionstat/tree/main/addons/lionstat-collector
+arch:
+  - amd64
+  - aarch64
+init: false
+homeassistant_api: true
+startup: application
+boot: auto
+stage: stable
+options:
+  ingest_url: https://pumpkinharbor.com/lionstat/api/lionstat/ingest
+  ingest_secret: ""
+  ha_url: http://supervisor/core
+  ha_token: ""
+  sample_interval_sec: 10
+  push_interval_sec: 120
+  max_batch_samples: 120
+  entity_allowlist: ""
+  max_rows: 100000
+  max_age_hours: 72
+  http_timeout_sec: 15
+  log_level: info
+schema:
+  ingest_url: url
+  ingest_secret: password
+  ha_url: url
+  ha_token: password?
+  sample_interval_sec: int(5,60)
+  push_interval_sec: int(30,600)
+  max_batch_samples: int(1,500)
+  entity_allowlist: str?
+  max_rows: int(1000,1000000)
+  max_age_hours: int(1,720)
+  http_timeout_sec: int(3,60)
+  log_level: list(debug|info|warning|error)
